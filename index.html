@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Nikaaa(my cutie)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Playfair Display', serif;
+    background:
+      radial-gradient(circle at center, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0.8) 100%),
+      url("https://i.imgur.com/DMVzfgn.jpeg");
+    /* Replace URL above with your hosted link of the dark red roses image */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .card {
+    background: rgba(0, 0, 0, 0.78);
+    border-radius: 28px;
+    padding: 50px;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 40px 90px rgba(0,0,0,0.8);
+    animation: fadeIn 2s ease;
+    z-index: 2;
+  }
+
+  h1 {
+    font-size: 2.6em;
+    margin-bottom: 15px;
+    color: #f9e0e0;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: #f9e0e0;
+  }
+
+  h2 {
+    margin-top: 30px;
+    color: ##f9e0e0;;
+    font-weight: 600;
+  }
+
+   <button id="noBtn">No</button>
+#noBtn:hover {
+  opacity: 0;
+  pointer-events: none; /* prevents click while invisible */
+  transition: opacity 0.4s ease;
+}
+
+
+   
+  button {
+    padding: 14px 34px;
+    font-size: 1.05em;
+    border: 1px solid rgba(255,255,255,0.45);
+    border-radius: 40px;
+    cursor: pointer;
+    position: absolute;
+    background: transparent;
+    color: white;
+    transition: all 0.25s ease;
+@keyframes heartbeat {
+  0%, 100% { transform: translateX(-120%) scale(1); }
+  50% { transform: translateX(-120%) scale(1.1); }
+}
+
+#yesBtn {
+  animation: heartbeat 2.5s infinite ease-in-out;
+}
+
+  }
+
+  #yesBtn {
+    left: 50%;
+    transform: translateX(-120%);
+  }
+
+  #yesBtn:hover {
+    background: white;
+    color: black;
+    transform: translateX(-120%) scale(1.1);
+  }
+
+  #noBtn {
+    left: 50%;
+    transform: translateX(20%);
+    opacity: 0.8;
+  }
+
+  .heart {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Red_heart.svg/512px-Red_heart.svg.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+    animation: float 24s linear infinite;
+    filter: drop-shadow(0 0 8px rgba(255,0,0,0.6));
+  }
+
+  .final-note {
+    display: none;
+    animation: fadeIn 1.5s ease;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(120vh) scale(0.9);
+      opacity: 0;
+    }
+    20% { opacity: 0.6; }
+    100% {
+      transform: translateY(-10vh) scale(1.1);
+      opacity: 0;
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/06/audio_6c06a93c1f.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Hey Beautifull🌹</h1>
+
+  <p id="mainText">
+    <!-- ✍️ EDIT THIS -->
+   I know this isnt what u excpected 
+   the truth is i wanted to do much  more
+   for you, because i trully care about u nika.
+   You have brought so much hapiness into my life 
+   and even thought we havent met for long 
+   ur the one person i never wanna lose.
+   you are the person that i want to love for the 
+   rest of my life and even though its hard right now
+   i promise that i will do everything i can to make it 
+   up to you because to me u are special my love ❤️.
+   </p>
+
+  <h2 id="question">So Princess Will you be my Valentine?</h2>
+ 
+
+
+
+  <div class="buttons" id="buttons">
+    <button id="yesBtn" onclick="showFinal()">Yes</button>
+    <button id="noBtn" moveonclick="showFinal()">no</button>
+
+  </div>
+
+  <div class="final-note" id="finalNote">
+    <h1>I promise u wont regret it my love</h1>
+    <p>
+      <!-- ✍️ FINAL NOTE -->
+     I will love u like no one ever has 
+             before,Nika.<br><br>
+      No matter where we end up,
+      I want u to know u will always be important
+      to me and i will always give it my all
+       so that u can be happy my love.
+    </p>
+  </div>
+</div>
+
+<script>
+
+  const music = document.getElementById("music");
+  music.volume = 0;
+  music.play();
+
+  let vol = 0;
+  const fade = setInterval(() => {
+    if (vol < 0.45) {
+      vol += 0.01;
+      music.volume = vol;
+    } else {
+      clearInterval(fade);
+    }
+  }, 200);
+
+  function moveNo() {
+    const btn = document.getElementById("noBtn");
+    const x = Math.random() * 360 - 180;
+    const y = Math.random() * 160 - 80;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  function showFinal() {
+  document.getElementById("mainText").style.display = "none";
+  document.getElementById("question").style.display = "none";
+  document.getElementById("buttons").style.display = "none";
+  const finalNote = document.getElementById("finalNote");
+  finalNote.style.display = "block";
+
+  // Start confetti
+  startConfetti();
+}
+
+function startConfetti() {
+  const container = document.getElementById('confetti-container');
+  const colors = ['#ff0a54', '#ff477e', '#ff85a1', '#fbb1b1', '#f9bec7', '#f7cad0'];
+
+  function createConfettiPiece() {
+    const confetti = document.createElement('div');
+    confetti.style.position = 'absolute';
+    confetti.style.width = '10px';
+    confetti.style.height = '10px';
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.top = '-20px';
+    confetti.style.opacity = 1;
+    confetti.style.borderRadius = '3px';
+    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+    confetti.style.pointerEvents = 'none';
+    confetti.style.zIndex = 100;
+
+    container.appendChild(confetti);
+
+    const fallDuration = 3000 + Math.random() * 2000; // 3-5 seconds
+
+    confetti.animate([
+      { transform: confetti.style.transform + ' translateY(0px)', opacity: 1 },
+      { transform: confetti.style.transform + ' translateY(100vh)', opacity: 0 }
+    ], {
+      duration: fallDuration,
+      easing: 'ease-out',
+      iterations: 1,
+      fill: 'forwards'
+    });
+
+    setTimeout(() => {
+      confetti.remove();
+    }, fallDuration);
+  }
+
+  // Create confetti every 150ms for 5 seconds then stop
+  let confettiInterval = setInterval(createConfettiPiece, 150);
+  setTimeout(() => clearInterval(confettiInterval), 5000);
+}
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.width = heart.style.height = (Math.random() * 20 + 40) + "px";
+    heart.style.animationDuration = (Math.random() * 10 + 18) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 30000);
+  }
+
+  setInterval(createHeart, 3000); // slower and fewer
+</script>
+
+</body>
+</html>
